@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { ArrowUpRight, ShieldAlert, ClipboardCheck, Users, Wallet } from 'lucide-react';
+import { SitePreferencesControls } from '@/components/site-preferences-controls';
 
 export default async function AdminPage() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
@@ -22,7 +23,7 @@ export default async function AdminPage() {
 
   const isFinance = role === 'admin' || role === 'finance';
   return <main className="workspace-page"><div className="workspace-shell">
-    <Link href="/dashboard" className="workspace-back">← Member workspace</Link>
+    <div className="subpage-top"><Link href="/dashboard" className="workspace-back">← Member workspace</Link><SitePreferencesControls/></div>
     <div className="workspace-welcome"><span className="workspace-kicker">STAFF OPERATIONS · {role.toUpperCase()}</span><h1>Operations console.</h1><p>Role-scoped tools for responsible programme delivery and institutional engagement.</p></div>
     <div className="workspace-cards">
       <Link href="/admin/inquiries" className="workspace-card"><ClipboardCheck/><span>INSTITUTIONAL PIPELINE</span><h2>Service inquiries</h2><p>Review incoming institutional requests and update their status.</p><b>Open inquiries <ArrowUpRight size={15}/></b></Link>
