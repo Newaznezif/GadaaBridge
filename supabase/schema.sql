@@ -388,6 +388,7 @@ create policy "reports_finance_admin_manage" on public.reports
 revoke all on all tables in schema public from anon, authenticated;
 grant usage on schema public to anon, authenticated;
 grant select, insert on public.service_requests to anon, authenticated;
+grant update on public.service_requests to authenticated;
 grant select on public.activities, public.campaigns to anon, authenticated;
 grant select on public.profiles to authenticated;
 grant update (full_name, phone, bio, avatar_url, updated_at) on public.profiles to authenticated;
