@@ -18,7 +18,7 @@ export default async function AdminPage() {
   const permitted = ['admin','facilitator','finance'].includes(role);
 
   if (!permitted) {
-    return <main className="workspace-page"><div className="workspace-shell"><Link href="/dashboard" className="workspace-back">← Workspace</Link><section className="workspace-panel"><ShieldAlert/><span className="workspace-kicker">ACCESS RESTRICTED</span><h1>Staff permissions required.</h1><p>Your account does not have an operational role. Contact a Gadaa Bridge administrator if you believe this is incorrect.</p></section></div></main>;
+    return <main className="workspace-page"><div className="workspace-shell"><div className="subpage-top"><Link href="/dashboard" className="workspace-back">← Workspace</Link><SitePreferencesControls/></div><section className="workspace-panel"><ShieldAlert/><span className="workspace-kicker">ACCESS RESTRICTED</span><h1>Staff permissions required.</h1><p>Your account does not have an operational role. Contact a Gadaa Bridge administrator if you believe this is incorrect.</p></section></div></main>;
   }
 
   const isFinance = role === 'admin' || role === 'finance';
