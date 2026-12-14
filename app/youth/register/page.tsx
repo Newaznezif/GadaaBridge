@@ -22,6 +22,8 @@ export default function YouthRegistrationPage() {
   const [guardianConsent,setGuardianConsent] = useState(false);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
+  const [previewSubmitted,setPreviewSubmitted] = useState(false);
+  const backendConfigured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 
   function toggleInterest(value:string) {
     setInterests(current => current.includes(value) ? current.filter(item=>item!==value) : [...current,value]);
@@ -34,6 +36,10 @@ export default function YouthRegistrationPage() {
     try {
       if (!participationConsent) throw new Error(t('Participation consent is required to submit this registration.'));
       if (ageBand === 'Under 18' && !guardianConsent) throw new Error(t('Parent or guardian consent is required for participants under 18.'));
+      if (!backendConfigured) {
+        setPreviewSubmitted(true);
+        return;
+      }
       const supabase=createClient();
       const {data:{user},error:userError}=await supabase.auth.getUser();
       if (userError || !user) throw new Error(t('Your session has expired. Sign in again.'));
@@ -64,6 +70,16 @@ export default function YouthRegistrationPage() {
   return <main className="workspace-page"><div className="workspace-shell">
     <div className="subpage-top"><Link href="/" className="workspace-brand workspace-brand-sub" aria-label="Gadaa Bridge home"><img className="brand-logo" src="/icon.svg" alt="Gadaa Bridge logo"/><span>GADAA BRIDGE</span></Link><Link href="/youth" className="workspace-back"><ArrowLeft size={14}/> {t('Back to participant profile')}</Link><SitePreferencesControls/></div>
     <section className="workspace-panel registration-panel">
+      {!backendConfigured && <div className="preview-notice"><strong>Preview mode</strong><span>You can explore and complete this sample registration form. Submissions are not stored because the platform database is not connected yet.</span></div>}
+      {previewSubmitted ? <div className="registration-success">
+        <div className="registration-success-icon"><ShieldCheck size={28}/></div>
+        <span className="workspace-kicker">{t('REGISTRATION PREVIEW COMPLETE')}</span>
+        <h1>{t('Your registration preview is complete.')}</h1>
+        <p>{t('Thank you for exploring the Gadaa Bridge participant registration experience. No personal information has been saved or sent.')}</p>
+        <div className="registration-preview-summary"><b>{t('Your selections')}</b><span>{t('Age group')}: {ageBand}</span>{institution && <span>{t('Institution')}: {institution}</span>}{district && <span>{t('District or town')}: {district}</span>}<span>{t('Interests')}: {interests.length ? interests.join(', ') : t('None selected')}</span><span>{t('Media consent')}: {mediaConsent ? t('Granted') : t('Not granted')}</span></div>
+        <button type="button" className="btn btn-primary submit-btn" onClick={()=>setPreviewSubmitted(false)}>{t('Edit registration')}</button>
+        <Link className="btn btn-secondary submit-btn" href="/youth">{t('Return to youth participation')} <ArrowUpRight size={16}/></Link>
+      </div> : <>
       <span className="workspace-kicker">{t('YOUTH PARTICIPATION · REGISTRATION')}</span>
       <h1>{t('Tell us how you want to take part.')}</h1>
       <p>{t('Share only the details needed to assess participation and plan accessible activities. You can change optional media permission separately from participation.')}</p>
@@ -78,6 +94,7 @@ export default function YouthRegistrationPage() {
         <button className="btn btn-primary submit-btn" disabled={busy}>{busy?t('Submitting...'):t('Submit registration')} <ArrowUpRight size={16}/></button>
         <p className="privacy-note"><ShieldCheck size={14}/> {t('Registration is subject to review. Media consent is optional and does not affect participation eligibility.')}</p>
       </form>
+      </>}
     </section>
   </div></main>;
 }
