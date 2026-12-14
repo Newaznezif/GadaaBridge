@@ -8,7 +8,17 @@ import { TranslatedText } from '@/components/translated-text';
 export default async function DashboardPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (!configured) {
-    return <main className="workspace-page"><div className="workspace-shell"><div className="subpage-top"><Link href="/" className="workspace-back">← Gadaa Bridge home</Link><SitePreferencesControls/></div><section className="workspace-panel"><TranslatedText as="span" className="workspace-kicker" text="WORKSPACE SETUP"/><TranslatedText as="h1" text="Connect the platform database."/><TranslatedText as="p" text="The account workspace is ready in the codebase. A dedicated Supabase project and its public URL and publishable key must be configured before member sessions and records can load."/><Link className="btn btn-primary" href="/"><TranslatedText text="Return to website"/> <ArrowUpRight size={16}/></Link></section></div></main>;
+    return <main className="workspace-page"><div className="workspace-shell">
+      <div className="workspace-top"><Link href="/" className="workspace-brand"><img className="brand-logo" src="/icon.svg" alt="Gadaa Bridge logo"/> GADAA BRIDGE</Link><div className="workspace-top-actions"><span className="role-chip">PREVIEW MODE</span><SitePreferencesControls/></div></div>
+      <div className="workspace-welcome"><TranslatedText as="span" className="workspace-kicker" text="MEMBER WORKSPACE · PREVIEW"/><h1><TranslatedText text="Welcome to Gadaa Bridge."/></h1><TranslatedText as="p" text="You are viewing the member experience. Your next step is to complete your youth profile, explore community activities and connect with partner institutions."/></div>
+      <div className="workspace-cards">
+        <Link href="/youth" className="workspace-card"><Users/><TranslatedText as="span" text="STEP 01 · PARTICIPATION"/><TranslatedText as="h2" text="Youth profile"/><TranslatedText as="p" text="Review the participant profile experience and see the information members will be able to manage."/><b><TranslatedText text="Open profile"/> <ArrowUpRight size={15}/></b></Link>
+        <Link href="/activities" className="workspace-card"><CalendarDays/><TranslatedText as="span" text="STEP 02 · COMMUNITY"/><TranslatedText as="h2" text="Activities"/><TranslatedText as="p" text="Explore community activities, learning programmes and opportunities."/><b><TranslatedText text="Explore activities"/> <ArrowUpRight size={15}/></b></Link>
+        <Link href="/institutions" className="workspace-card"><Building2/><TranslatedText as="span" text="STEP 03 · PARTNERSHIPS"/><TranslatedText as="h2" text="Institutions"/><TranslatedText as="p" text="See how universities, organizations and institutions can partner with Gadaa Bridge."/><b><TranslatedText text="View institutions"/> <ArrowUpRight size={15}/></b></Link>
+        <Link href="/admin" className="workspace-card"><ShieldCheck/><TranslatedText as="span" text="STAFF · ADMINISTRATION"/><TranslatedText as="h2" text="Admin workspace"/><TranslatedText as="p" text="Open the administration area preview. Protected data operations will be enabled after backend setup."/><b><TranslatedText text="Open admin workspace"/> <ArrowUpRight size={15}/></b></Link>
+      </div>
+      <TranslatedText as="p" className="workspace-foot" text="Preview only: sign-in is temporarily bypassed. Accounts, saved records and role permissions are not active until the backend is connected."/>
+    </div></main>;
   }
 
   const supabase = await createClient();
