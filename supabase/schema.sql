@@ -58,6 +58,8 @@ create table if not exists public.youth_participants (
   interests text[] not null default '{}',
   participation_consent boolean not null default false,
   media_consent boolean not null default false,
+  guardian_consent boolean not null default false,
+  constraint youth_under_18_guardian_consent check (age_band is distinct from 'Under 18' or guardian_consent = true),
   registration_status text not null default 'pending'
     check (registration_status in ('pending', 'approved', 'waitlisted', 'inactive')),
   created_at timestamptz not null default now(),
@@ -309,7 +311,7 @@ create policy "youth_read_self_or_staff" on public.youth_participants
   using (user_id = (select auth.uid()) or (select private.has_any_role(array['admin','facilitator'])));
 create policy "youth_insert_self" on public.youth_participants
   for insert to authenticated
-  with check (user_id = (select auth.uid()) and registration_status = 'pending');
+  with check (user_id = (select auth.uid()) and registration_status = 'pending' and participation_consent = true);
 create policy "youth_update_staff" on public.youth_participants
   for update to authenticated
   using ((select private.has_any_role(array['admin','facilitator'])))
