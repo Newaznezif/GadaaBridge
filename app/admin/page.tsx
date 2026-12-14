@@ -7,7 +7,7 @@ import { TranslatedText } from '@/components/translated-text';
 
 export default async function AdminPage() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
-    return <main className="workspace-page"><div className="workspace-shell"><div className="subpage-top"><Link href="/dashboard" className="workspace-back">← Workspace</Link><SitePreferencesControls/></div><section className="workspace-panel"><TranslatedText as="span" className="workspace-kicker" text="STAFF WORKSPACE"/><TranslatedText as="h1" text="Operations console"/><TranslatedText as="p" text="Staff tools become available after the dedicated database is configured and an administrator assigns staff roles."/></section></div></main>;
+    return <main className="workspace-page"><div className="workspace-shell"><div className="subpage-top"><Link href="/" className="workspace-brand workspace-brand-sub" aria-label="Gadaa Bridge home"><img className="brand-logo" src="/icon.svg" alt="Gadaa Bridge logo"/><span>GADAA BRIDGE</span></Link><Link href="/dashboard" className="workspace-back">← Workspace</Link><SitePreferencesControls/></div><section className="workspace-panel"><TranslatedText as="span" className="workspace-kicker" text="STAFF WORKSPACE"/><TranslatedText as="h1" text="Operations console"/><TranslatedText as="p" text="Staff tools become available after the dedicated database is configured and an administrator assigns staff roles."/></section></div></main>;
   }
 
   const supabase = await createClient();
@@ -19,12 +19,12 @@ export default async function AdminPage() {
   const permitted = ['admin','facilitator','finance'].includes(role);
 
   if (!permitted) {
-    return <main className="workspace-page"><div className="workspace-shell"><div className="subpage-top"><Link href="/dashboard" className="workspace-back">← Workspace</Link><SitePreferencesControls/></div><section className="workspace-panel"><ShieldAlert/><TranslatedText as="span" className="workspace-kicker" text="ACCESS RESTRICTED"/><TranslatedText as="h1" text="Staff permissions required."/><TranslatedText as="p" text="Your account does not have an operational role. Contact a Gadaa Bridge administrator if you believe this is incorrect."/></section></div></main>;
+    return <main className="workspace-page"><div className="workspace-shell"><div className="subpage-top"><Link href="/" className="workspace-brand workspace-brand-sub" aria-label="Gadaa Bridge home"><img className="brand-logo" src="/icon.svg" alt="Gadaa Bridge logo"/><span>GADAA BRIDGE</span></Link><Link href="/dashboard" className="workspace-back">← Workspace</Link><SitePreferencesControls/></div><section className="workspace-panel"><ShieldAlert/><TranslatedText as="span" className="workspace-kicker" text="ACCESS RESTRICTED"/><TranslatedText as="h1" text="Staff permissions required."/><TranslatedText as="p" text="Your account does not have an operational role. Contact a Gadaa Bridge administrator if you believe this is incorrect."/></section></div></main>;
   }
 
   const isFinance = role === 'admin' || role === 'finance';
   return <main className="workspace-page"><div className="workspace-shell">
-    <div className="subpage-top"><Link href="/dashboard" className="workspace-back">← Member workspace</Link><SitePreferencesControls/></div>
+    <div className="subpage-top"><Link href="/" className="workspace-brand workspace-brand-sub" aria-label="Gadaa Bridge home"><img className="brand-logo" src="/icon.svg" alt="Gadaa Bridge logo"/><span>GADAA BRIDGE</span></Link><Link href="/dashboard" className="workspace-back">← Member workspace</Link><SitePreferencesControls/></div>
     <div className="workspace-welcome"><span className="workspace-kicker"><TranslatedText text="STAFF OPERATIONS"/> · {role.toUpperCase()}</span><TranslatedText as="h1" text="Operations console"/><TranslatedText as="p" text="Role-scoped tools for responsible programme delivery and institutional engagement."/></div>
     <div className="workspace-cards">
       <Link href="/admin/inquiries" className="workspace-card"><ClipboardCheck/><TranslatedText as="span" text="INSTITUTIONAL PIPELINE"/><TranslatedText as="h2" text="Service inquiries"/><TranslatedText as="p" text="Review incoming institutional requests and update their status."/><b><TranslatedText text="Open inquiries"/> <ArrowUpRight size={15}/></b></Link>
