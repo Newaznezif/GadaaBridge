@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { SitePreferencesProvider } from '@/components/site-preferences';
 
 export const metadata: Metadata = {
   title: 'Gadaa Bridge | Youth, Dialogue & Progress',
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" suppressHydrationWarning><body><SitePreferencesProvider>{children}</SitePreferencesProvider></body></html>;
 }
