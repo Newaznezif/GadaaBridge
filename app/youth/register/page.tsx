@@ -62,7 +62,7 @@ export default function YouthRegistrationPage() {
   }
 
   return <main className="workspace-page"><div className="workspace-shell">
-    <div className="subpage-top"><Link href="/youth" className="workspace-back"><ArrowLeft size={14}/> {t('Back to participant profile')}</Link><SitePreferencesControls/></div>
+    <div className="subpage-top"><Link href="/" className="workspace-brand workspace-brand-sub" aria-label="Gadaa Bridge home"><img className="brand-logo" src="/icon.svg" alt="Gadaa Bridge logo"/><span>GADAA BRIDGE</span></Link><Link href="/youth" className="workspace-back"><ArrowLeft size={14}/> {t('Back to participant profile')}</Link><SitePreferencesControls/></div>
     <section className="workspace-panel registration-panel">
       <span className="workspace-kicker">{t('YOUTH PARTICIPATION · REGISTRATION')}</span>
       <h1>{t('Tell us how you want to take part.')}</h1>
