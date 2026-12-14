@@ -80,3 +80,20 @@ html[data-theme='dark'] .auth-form label,html[data-theme='dark'] .registration-f
 html[data-theme='dark'] .auth-form input,html[data-theme='dark'] .registration-form input,html[data-theme='dark'] .registration-form select{background:#14231c;color:#e8eee8;border-color:#53685d}
 html[data-theme='dark'] .interest-option{background:#24372e;border-color:#53685d;color:#e8eee8}
 html[data-theme='dark'] .workspace-inline{background:#24372e;color:#c8d6cc}
+
+
+/* Consistent Gadaa Bridge identity across authentication and workspace screens */
+.auth-brand-logo{width:54px;height:54px;flex-basis:54px;border-radius:14px;object-fit:contain;box-shadow:0 8px 22px #123b3522}
+.workspace-brand .brand-logo{width:38px;height:38px;flex-basis:38px;border-radius:10px}
+.workspace-brand-sub{font-size:10px;letter-spacing:1.35px;white-space:nowrap;color:var(--ink)}
+.workspace-brand-sub:hover{color:var(--green2)}
+.subpage-top{gap:18px}
+.subpage-top .workspace-brand-sub{margin-right:auto}
+.hero-brand-logo{width:118px;height:118px;object-fit:contain;border-radius:28px;box-shadow:0 14px 40px #081c1740}
+.art-core{gap:0}
+@media(max-width:700px){
+ .subpage-top{gap:12px}
+ .workspace-brand-sub{font-size:9px}
+ .workspace-brand-sub .brand-logo{width:32px;height:32px;flex-basis:32px}
+ .hero-brand-logo{width:92px;height:92px}
+}
