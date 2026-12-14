@@ -218,7 +218,7 @@ as $$
 $$;
 
 revoke all on function private.has_any_role(text[]) from public, anon;
-grant usage on schema private to authenticated;
+grant usage on schema private to anon, authenticated;
 grant execute on function private.has_any_role(text[]) to anon, authenticated;
 
 -- New auth users receive the least-privileged role. User metadata is used only
@@ -287,6 +287,8 @@ create policy "service_requests_public_insert" on public.service_requests
   for insert to anon, authenticated
   with check (
     status = 'new'
+    and institution_id is null
+    and source = 'website'
     and assigned_to is null
     and internal_notes is null
     and length(trim(contact_name)) between 2 and 120
