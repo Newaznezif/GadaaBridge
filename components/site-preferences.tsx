@@ -21,7 +21,7 @@ export function SitePreferencesProvider({children}:{children:ReactNode}){
   if(savedLanguage&&['en','om','am'].includes(savedLanguage))setLanguageState(savedLanguage);
   if(savedTheme==='dark'||savedTheme==='light')setTheme(savedTheme);
  },[]);
- useEffect(()=>{document.documentElement.lang=language;document.document.documentElement.dataset.theme=theme;},[language,theme]);
+ useEffect(()=>{document.documentElement.lang=language;document.documentElement.dataset.theme=theme;},[language,theme]);
  const setLanguage=useCallback((value:SiteLanguage)=>{setLanguageState(value);localStorage.setItem('gadaa-language',value);},[]);
  const toggleTheme=useCallback(()=>setTheme(current=>{const next=current==='light'?'dark':'light';localStorage.setItem('gadaa-theme',next);return next;}),[]);
  const t=useCallback((value:string)=>translations[language][value]||value,[language]);
