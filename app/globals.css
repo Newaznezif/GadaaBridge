@@ -69,3 +69,5 @@ html[lang='am'] body{font-family:'Noto Sans Ethiopic','DM Sans',sans-serif}
 html[lang='am'] h1,html[lang='am'] h2,html[lang='am'] h3,html[lang='am'] .art-core span{font-family:'Noto Sans Ethiopic','Playfair Display',serif}
 @media(max-width:850px){.nav-tools{justify-content:center;padding-top:12px;border-top:1px solid var(--line)}.nav-links.open .nav-tools{display:flex}.nav-links{top:110px}.nav-links.open{max-height:calc(100vh - 120px);overflow:auto}}
 @media(max-width:480px){.language-control{height:36px}.theme-toggle{width:36px;height:36px}}
+
+.subpage-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:4px 0 48px}.subpage-tools{margin-left:auto}.subpage-top .language-control{background:transparent}@media(max-width:520px){.subpage-top{align-items:flex-start;flex-wrap:wrap;margin-bottom:35px}.subpage-tools{margin-left:0}}
