@@ -7,7 +7,7 @@ import { TranslatedText } from '@/components/translated-text';
 
 export default async function YouthPage() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
-    return <main className="workspace-page"><div className="workspace-shell"><div className="subpage-top"><Link href="/dashboard" className="workspace-back">← Workspace</Link><SitePreferencesControls/></div><section className="workspace-panel"><TranslatedText as="span" className="workspace-kicker" text="YOUTH PARTICIPATION"/><TranslatedText as="h1" text="Participant registration"/><TranslatedText as="p" text="Participant registration becomes available after the dedicated database is configured."/></section></div></main>;
+    return <main className="workspace-page"><div className="workspace-shell"><div className="subpage-top"><Link href="/" className="workspace-brand workspace-brand-sub" aria-label="Gadaa Bridge home"><img className="brand-logo" src="/icon.svg" alt="Gadaa Bridge logo"/><span>GADAA BRIDGE</span></Link><Link href="/dashboard" className="workspace-back">← Workspace</Link><SitePreferencesControls/></div><section className="workspace-panel"><TranslatedText as="span" className="workspace-kicker" text="YOUTH PARTICIPATION"/><TranslatedText as="h1" text="Participant registration"/><TranslatedText as="p" text="Participant registration becomes available after the dedicated database is configured."/></section></div></main>;
   }
 
   const supabase = await createClient();
@@ -19,7 +19,7 @@ export default async function YouthPage() {
     .eq('user_id', userId).maybeSingle();
 
   return <main className="workspace-page"><div className="workspace-shell">
-    <div className="subpage-top"><Link href="/dashboard" className="workspace-back">← Member workspace</Link><SitePreferencesControls/></div>
+    <div className="subpage-top"><Link href="/" className="workspace-brand workspace-brand-sub" aria-label="Gadaa Bridge home"><img className="brand-logo" src="/icon.svg" alt="Gadaa Bridge logo"/><span>GADAA BRIDGE</span></Link><Link href="/dashboard" className="workspace-back">← Member workspace</Link><SitePreferencesControls/></div>
     <section className="workspace-panel">
       <TranslatedText as="span" className="workspace-kicker" text="YOUTH PARTICIPATION"/><TranslatedText as="h1" text="Your participant profile"/>
       {participant ? <>
