@@ -219,7 +219,7 @@ $$;
 
 revoke all on function private.has_any_role(text[]) from public, anon;
 grant usage on schema private to authenticated;
-grant execute on function private.has_any_role(text[]) to authenticated;
+grant execute on function private.has_any_role(text[]) to anon, authenticated;
 
 -- New auth users receive the least-privileged role. User metadata is used only
 -- for a display name; it never determines authorization.
@@ -307,7 +307,7 @@ create policy "youth_read_self_or_staff" on public.youth_participants
   using (user_id = (select auth.uid()) or (select private.has_any_role(array['admin','facilitator'])));
 create policy "youth_insert_self" on public.youth_participants
   for insert to authenticated
-  with check (user_id = (select auth.uid()));
+  with check (user_id = (select auth.uid()) and registration_status = 'pending');
 create policy "youth_update_staff" on public.youth_participants
   for update to authenticated
   using ((select private.has_any_role(array['admin','facilitator'])))
@@ -385,10 +385,12 @@ create policy "reports_finance_admin_manage" on public.reports
 
 -- Explicit API grants are separate from RLS. New Supabase projects may not
 -- automatically expose newly created public tables through the Data API.
+revoke all on all tables in schema public from anon, authenticated;
 grant usage on schema public to anon, authenticated;
 grant select, insert on public.service_requests to anon, authenticated;
 grant select on public.activities, public.campaigns to anon, authenticated;
-grant select, update on public.profiles to authenticated;
+grant select on public.profiles to authenticated;
+grant update (full_name, phone, bio, avatar_url, updated_at) on public.profiles to authenticated;
 grant select, insert, update on public.institutions to authenticated;
 grant select, insert, update on public.youth_participants to authenticated;
 grant select, insert, update, delete on public.activities, public.campaigns,
