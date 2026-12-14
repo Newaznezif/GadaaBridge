@@ -140,3 +140,19 @@ html[data-theme='dark'] .erp-progress{background:#34483c}
 html[data-theme='dark'] .erp-preview-banner{background:#332b1d;border-color:#5c4a2c;color:#e0c99e}
 html[data-theme='dark'] .erp-preview-banner b{color:#f0d9a8}
 html[data-theme='dark'] .erp-preview-tag{background:#514027;color:#f0d9a8}
+
+
+/* Youth registration preview and confirmation */
+.preview-notice{display:flex;flex-direction:column;gap:5px;padding:12px 14px;margin:0 0 22px;border:1px solid #ead9b8;border-left:3px solid #bd9558;border-radius:6px;background:#fbf7ee;color:#78613c;font-size:12px;line-height:1.55}
+.preview-notice strong{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#76572b}
+.registration-success{max-width:620px;margin:0 auto;padding:12px 0 4px}
+.registration-success-icon{width:58px;height:58px;display:grid;place-items:center;background:#e8f2eb;color:#39785a;border-radius:16px;margin-bottom:22px}
+.registration-success h1{margin:10px 0 10px}
+.registration-success>p{color:var(--muted);line-height:1.7}
+.registration-preview-summary{display:grid;gap:9px;margin:22px 0;padding:17px;background:var(--surface-soft,var(--surface));border:1px solid var(--border);border-radius:8px;font-size:12px}
+.registration-preview-summary b{color:var(--ink);margin-bottom:3px}
+.registration-preview-summary span{color:var(--muted)}
+.registration-success .submit-btn{margin:7px 9px 0 0}
+html[data-theme='dark'] .preview-notice{background:#30291d;border-color:#665333;color:#e0cca5}
+html[data-theme='dark'] .preview-notice strong{color:#f0d9a8}
+html[data-theme='dark'] .registration-success-icon{background:#203b2c;color:#8cc4a1}
