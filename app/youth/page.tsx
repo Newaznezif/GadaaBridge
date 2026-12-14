@@ -6,7 +6,7 @@ import { SitePreferencesControls } from '@/components/site-preferences-controls'
 
 export default async function YouthPage() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
-    return <main className="workspace-page"><div className="workspace-shell"><Link href="/dashboard" className="workspace-back">← Workspace</Link><section className="workspace-panel"><span className="workspace-kicker">YOUTH PARTICIPATION</span><h1>Participant registration</h1><p>Participant registration becomes available after the dedicated database is configured.</p></section></div></main>;
+    return <main className="workspace-page"><div className="workspace-shell"><div className="subpage-top"><Link href="/dashboard" className="workspace-back">← Workspace</Link><SitePreferencesControls/></div><section className="workspace-panel"><span className="workspace-kicker">YOUTH PARTICIPATION</span><h1>Participant registration</h1><p>Participant registration becomes available after the dedicated database is configured.</p></section></div></main>;
   }
 
   const supabase = await createClient();
