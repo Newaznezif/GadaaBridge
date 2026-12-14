@@ -4,6 +4,7 @@ import { FormEvent, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { SitePreferencesControls } from '@/components/site-preferences-controls';
 import { createClient } from '@/lib/supabase/client';
 
 const interestOptions = ['Leadership','Communication','Digital skills','Peacebuilding','Community campaigns','Volunteering'];
@@ -59,7 +60,7 @@ export default function YouthRegistrationPage() {
   }
 
   return <main className="workspace-page"><div className="workspace-shell">
-    <Link href="/youth" className="workspace-back"><ArrowLeft size={14}/> Back to participant profile</Link>
+    <div className="subpage-top"><Link href="/youth" className="workspace-back"><ArrowLeft size={14}/> Back to participant profile</Link><SitePreferencesControls/></div>
     <section className="workspace-panel registration-panel">
       <span className="workspace-kicker">YOUTH PARTICIPATION · REGISTRATION</span>
       <h1>Tell us how you want to take part.</h1>
