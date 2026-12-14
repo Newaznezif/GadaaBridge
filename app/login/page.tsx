@@ -6,12 +6,14 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { SitePreferencesControls } from '@/components/site-preferences-controls';
+import { useSitePreferences } from '@/components/site-preferences';
 
 export default function LoginPage() {
   const router = useRouter();
+  const { t } = useSitePreferences();
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('error')) setError('The sign-in link could not be verified. Request a new confirmation email and try again.');
+    if (params.get('error')) setError(t('The sign-in link could not be verified. Request a new confirmation email and try again.'));
   }, []);
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [name, setName] = useState('');
@@ -30,7 +32,7 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
       if (mode === 'signup') {
-        if (password.length < 8) throw new Error('Use a password with at least 8 characters.');
+        if (password.length < 8) throw new Error(t('Use a password with at least 8 characters.'));
         const { data, error: authError } = await supabase.auth.signUp({
           email,
           password,
@@ -44,7 +46,7 @@ export default function LoginPage() {
           router.push('/dashboard');
           router.refresh();
         } else {
-          setMessage('Account created. Check your email for the confirmation link before signing in.');
+          setMessage(t('Account created. Check your email for the confirmation link before signing in.'));
         }
       } else {
         const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
@@ -55,7 +57,7 @@ export default function LoginPage() {
         router.refresh();
       }
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Authentication could not be completed.');
+      setError(cause instanceof Error ? cause.message : t('Authentication could not be completed.'));
     } finally {
       setBusy(false);
     }
@@ -63,24 +65,24 @@ export default function LoginPage() {
 
   return (
     <main className="auth-page">
-      <div className="auth-top"><Link href="/" className="auth-back"><ArrowLeft size={15}/> Back to Gadaa Bridge</Link><div className="auth-top-right"><span>UNITYWORKS DIGITAL</span><SitePreferencesControls/></div></div>
+      <div className="auth-top"><Link href="/" className="auth-back"><ArrowLeft size={15}/> {t('Back to Gadaa Bridge')}</Link><div className="auth-top-right"><span>UNITYWORKS DIGITAL</span><SitePreferencesControls/></div></div>
       <section className="auth-card">
         <div className="auth-brand"><span className="brand-mark">G</span><span>GADAA<span className="brand-light">BRIDGE</span><small>YOUTH. DIALOGUE. PROGRESS.</small></span></div>
-        <div className="eyebrow dark"><i/>{mode === 'signin' ? 'MEMBER ACCESS' : 'JOIN THE COMMUNITY'}</div>
-        <h1>{mode === 'signin' ? 'Welcome back.' : 'Create your account.'}</h1>
-        <p className="auth-intro">{mode === 'signin' ? 'Sign in to access your Gadaa Bridge workspace.' : 'Create a participant account to begin your registration.'}</p>
+        <div className="eyebrow dark"><i/>{mode === 'signin' ? t('MEMBER ACCESS') : t('JOIN THE COMMUNITY')}</div>
+        <h1>{mode === 'signin' ? t('Welcome back.') : t('Create your account.')}</h1>
+        <p className="auth-intro">{mode === 'signin' ? t('Sign in to access your Gadaa Bridge workspace.') : t('Create a participant account to begin your registration.')}</p>
         <form onSubmit={handleSubmit} className="auth-form">
-          {mode === 'signup' && <label>Full name<input required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder="Your full name"/></label>}
-          <label>Email address<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
-          <label>Password<input required type="password" minLength={8} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></label>
-          <button className="btn btn-primary auth-submit" disabled={busy}>{busy ? 'Please wait...' : mode === 'signin' ? 'Sign in' : 'Create account'} <ArrowUpRight size={16}/></button>
+          {mode === 'signup' && <label>{t('Full name')}<input required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder={t('Your full name')}/></label>}
+          <label>{t('Email address')}<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
+          <label>{t('Password')}<input required type="password" minLength={8} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder={t('At least 8 characters')}/></label>
+          <button className="btn btn-primary auth-submit" disabled={busy}>{busy ? t('Please wait...') : mode === 'signin' ? t('Sign in') : t('Create account')} <ArrowUpRight size={16}/></button>
         </form>
         {error && <p className="form-error" role="alert">{error}</p>}
         {message && <p className="auth-message" role="status">{message}</p>}
-        <p className="auth-switch">{mode === 'signin' ? 'New to Gadaa Bridge?' : 'Already registered?'} <button type="button" onClick={()=>{setMode(mode === 'signin' ? 'signup' : 'signin');setError('');setMessage('');}}>{mode === 'signin' ? 'Create an account' : 'Sign in'}</button></p>
-        <p className="auth-privacy"><ShieldCheck size={14}/> Your account role is assigned by the platform. New accounts cannot grant themselves staff access.</p>
+        <p className="auth-switch">{mode === 'signin' ? t('New to Gadaa Bridge?') : t('Already registered?')} <button type="button" onClick={()=>{setMode(mode === 'signin' ? 'signup' : 'signin');setError('');setMessage('');}}>{mode === 'signin' ? t('Create an account') : t('Sign in')}</button></p>
+        <p className="auth-privacy"><ShieldCheck size={14}/> {t('Your account role is assigned by the platform. New accounts cannot grant themselves staff access.')}</p>
       </section>
-      <p className="auth-footer">Gadaa Bridge · Ambo, Oromia, Ethiopia</p>
+      <p className="auth-footer">{t('Gadaa Bridge · Ambo, Oromia, Ethiopia')}</p>
     </main>
   );
 }
