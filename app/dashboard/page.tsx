@@ -20,7 +20,7 @@ export default async function DashboardPage() {
   const role = profile?.role || 'participant';
 
   return <main className="workspace-page"><div className="workspace-shell">
-    <div className="workspace-top"><Link href="/" className="workspace-brand"><span className="brand-mark">G</span> GADAA BRIDGE</Link><div className="workspace-top-actions"><span className="role-chip">{role.replace('_',' ')}</span><SitePreferencesControls/></div></div>
+    <div className="workspace-top"><Link href="/" className="workspace-brand"><img className="brand-logo" src="/icon.svg" alt="Gadaa Bridge logo"/> GADAA BRIDGE</Link><div className="workspace-top-actions"><span className="role-chip">{role.replace('_',' ')}</span><SitePreferencesControls/></div></div>
     <div className="workspace-welcome"><TranslatedText as="span" className="workspace-kicker" text="MEMBER WORKSPACE"/><h1><TranslatedText text="Welcome,"/> {name.split(' ')[0]}.</h1><TranslatedText as="p" text="Your Gadaa Bridge workspace brings participation, activities and community learning into one place."/></div>
     <div className="workspace-cards">
       <Link href="/youth" className="workspace-card"><Users/><TranslatedText as="span" text="PARTICIPATION"/><TranslatedText as="h2" text="Youth profile"/><TranslatedText as="p" text="Complete your participant details and review your registration status."/><b><TranslatedText text="Open profile"/> <ArrowUpRight size={15}/></b></Link>
