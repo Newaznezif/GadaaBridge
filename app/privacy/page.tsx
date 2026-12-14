@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { SitePreferencesControls } from '@/components/site-preferences-controls';
 
 export default function PrivacyPage() {
   return <main className="workspace-page"><div className="workspace-shell">
-    <Link href="/" className="workspace-back"><ArrowLeft size={14}/> Gadaa Bridge home</Link>
+    <div className="subpage-top"><Link href="/" className="workspace-back"><ArrowLeft size={14}/> Gadaa Bridge home</Link><SitePreferencesControls/></div>
     <section className="workspace-panel privacy-panel">
       <span className="workspace-kicker">DATA PROTECTION & SAFEGUARDING</span>
       <h1>Privacy and participant information.</h1>
