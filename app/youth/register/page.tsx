@@ -6,11 +6,13 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { SitePreferencesControls } from '@/components/site-preferences-controls';
 import { createClient } from '@/lib/supabase/client';
+import { useSitePreferences } from '@/components/site-preferences';
 
 const interestOptions = ['Leadership','Communication','Digital skills','Peacebuilding','Community campaigns','Volunteering'];
 
 export default function YouthRegistrationPage() {
   const router = useRouter();
+  const { t } = useSitePreferences();
   const [ageBand,setAgeBand] = useState('');
   const [institution,setInstitution] = useState('');
   const [district,setDistrict] = useState('');
@@ -30,11 +32,11 @@ export default function YouthRegistrationPage() {
     setBusy(true);
     setError('');
     try {
-      if (!participationConsent) throw new Error('Participation consent is required to submit this registration.');
-      if (ageBand === 'Under 18' && !guardianConsent) throw new Error('Parent or guardian consent is required for participants under 18.');
+      if (!participationConsent) throw new Error(t('Participation consent is required to submit this registration.'));
+      if (ageBand === 'Under 18' && !guardianConsent) throw new Error(t('Parent or guardian consent is required for participants under 18.'));
       const supabase=createClient();
       const {data:{user},error:userError}=await supabase.auth.getUser();
-      if (userError || !user) throw new Error('Your session has expired. Sign in again.');
+      if (userError || !user) throw new Error(t('Your session has expired. Sign in again.'));
       const {error:insertError}=await supabase.from('youth_participants').insert({
         user_id:user.id,
         age_band:ageBand,
@@ -47,34 +49,34 @@ export default function YouthRegistrationPage() {
         registration_status:'pending'
       });
       if (insertError) {
-        if (insertError.code === '23505') throw new Error('A participant registration already exists for this account.');
-        throw new Error('Your registration could not be saved. Confirm the database setup and try again.');
+        if (insertError.code === '23505') throw new Error(t('A participant registration already exists for this account.'));
+        throw new Error(t('Your registration could not be saved. Confirm the database setup and try again.'));
       }
       router.push('/youth');
       router.refresh();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Registration could not be completed.');
+      setError(cause instanceof Error ? cause.message : t('Registration could not be completed.'));
     } finally {
       setBusy(false);
     }
   }
 
   return <main className="workspace-page"><div className="workspace-shell">
-    <div className="subpage-top"><Link href="/youth" className="workspace-back"><ArrowLeft size={14}/> Back to participant profile</Link><SitePreferencesControls/></div>
+    <div className="subpage-top"><Link href="/youth" className="workspace-back"><ArrowLeft size={14}/> {t('Back to participant profile')}</Link><SitePreferencesControls/></div>
     <section className="workspace-panel registration-panel">
-      <span className="workspace-kicker">YOUTH PARTICIPATION · REGISTRATION</span>
-      <h1>Tell us how you want to take part.</h1>
-      <p>Share only the details needed to assess participation and plan accessible activities. You can change optional media permission separately from participation.</p>
+      <span className="workspace-kicker">{t('YOUTH PARTICIPATION · REGISTRATION')}</span>
+      <h1>{t('Tell us how you want to take part.')}</h1>
+      <p>{t('Share only the details needed to assess participation and plan accessible activities. You can change optional media permission separately from participation.')}</p>
       <form className="registration-form" onSubmit={submit}>
-        <label>Age group<select required value={ageBand} onChange={e=>setAgeBand(e.target.value)}><option value="">Select age group</option><option>Under 18</option><option>18–24</option><option>25–30</option><option>31+</option></select></label>
-        <div className="form-row"><label>School, university or organization (optional)<input value={institution} onChange={e=>setInstitution(e.target.value)} maxLength={180} placeholder="Institution name"/></label><label>District or town (optional)<input value={district} onChange={e=>setDistrict(e.target.value)} maxLength={120} placeholder="Where you are based"/></label></div>
-        <fieldset><legend>Areas you are interested in</legend><div className="interest-options">{interestOptions.map(item=><label key={item} className="interest-option"><input type="checkbox" checked={interests.includes(item)} onChange={()=>toggleInterest(item)}/>{item}</label>)}</div></fieldset>
-        {ageBand === 'Under 18' && <label className="consent-row"><input type="checkbox" checked={guardianConsent} onChange={e=>setGuardianConsent(e.target.checked)}/> I confirm that parent or legal guardian permission has been obtained for this registration.</label>}
-        <label className="consent-row"><input type="checkbox" checked={participationConsent} onChange={e=>setParticipationConsent(e.target.checked)}/> I agree that Gadaa Bridge may use the information above to assess my registration and contact me about relevant activities. <b>Required</b></label>
-        <label className="consent-row"><input type="checkbox" checked={mediaConsent} onChange={e=>setMediaConsent(e.target.checked)}/> I separately agree to be considered for photographs, recordings or stories used in Gadaa Bridge communications. This is optional and can be withdrawn.</label>
+        <label>{t('Age group')}<select required value={ageBand} onChange={e=>setAgeBand(e.target.value)}><option value="">{t('Select age group')}</option><option value="Under 18">{t('Under 18')}</option><option value="18–24">18–24</option><option value="25–30">25–30</option><option value="31+">31+</option></select></label>
+        <div className="form-row"><label>{t('School, university or organization (optional)')}<input value={institution} onChange={e=>setInstitution(e.target.value)} maxLength={180} placeholder={t('Institution name')}/></label><label>{t('District or town (optional)')}<input value={district} onChange={e=>setDistrict(e.target.value)} maxLength={120} placeholder={t('Where you are based')}/></label></div>
+        <fieldset><legend>{t('Areas you are interested in')}</legend><div className="interest-options">{interestOptions.map(item=><label key={item} className="interest-option"><input type="checkbox" checked={interests.includes(item)} onChange={()=>toggleInterest(item)}/>{t(item)}</label>)}</div></fieldset>
+        {ageBand === 'Under 18' && <label className="consent-row"><input type="checkbox" checked={guardianConsent} onChange={e=>setGuardianConsent(e.target.checked)}/> {t('I confirm that parent or legal guardian permission has been obtained for this registration.')}</label>}
+        <label className="consent-row"><input type="checkbox" checked={participationConsent} onChange={e=>setParticipationConsent(e.target.checked)}/> {t('I agree that Gadaa Bridge may use the information above to assess my registration and contact me about relevant activities.')} <b>{t('Required')}</b></label>
+        <label className="consent-row"><input type="checkbox" checked={mediaConsent} onChange={e=>setMediaConsent(e.target.checked)}/> {t('I separately agree to be considered for photographs, recordings or stories used in Gadaa Bridge communications. This is optional and can be withdrawn.')}</label>
         {error && <p className="form-error" role="alert">{error}</p>}
-        <button className="btn btn-primary submit-btn" disabled={busy}>{busy?'Submitting...':'Submit registration'} <ArrowUpRight size={16}/></button>
-        <p className="privacy-note"><ShieldCheck size={14}/> Registration is subject to review. Media consent is optional and does not affect participation eligibility.</p>
+        <button className="btn btn-primary submit-btn" disabled={busy}>{busy?t('Submitting...'):t('Submit registration')} <ArrowUpRight size={16}/></button>
+        <p className="privacy-note"><ShieldCheck size={14}/> {t('Registration is subject to review. Media consent is optional and does not affect participation eligibility.')}</p>
       </form>
     </section>
   </div></main>;
