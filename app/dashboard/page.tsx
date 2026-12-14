@@ -2,11 +2,12 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { ArrowUpRight, Users, CalendarDays, ShieldCheck, Building2 } from 'lucide-react';
+import { SitePreferencesControls } from '@/components/site-preferences-controls';
 
 export default async function DashboardPage() {
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (!configured) {
-    return <main className="workspace-page"><div className="workspace-shell"><Link href="/" className="workspace-back">← Gadaa Bridge home</Link><section className="workspace-panel"><span className="workspace-kicker">WORKSPACE SETUP</span><h1>Connect the platform database.</h1><p>The account workspace is ready in the codebase. A dedicated Supabase project and its public URL and publishable key must be configured before member sessions and records can load.</p><Link className="btn btn-primary" href="/">Return to website <ArrowUpRight size={16}/></Link></section></div></main>;
+    return <main className="workspace-page"><div className="workspace-shell"><div className="subpage-top"><Link href="/" className="workspace-back">← Gadaa Bridge home</Link><SitePreferencesControls/></div><section className="workspace-panel"><span className="workspace-kicker">WORKSPACE SETUP</span><h1>Connect the platform database.</h1><p>The account workspace is ready in the codebase. A dedicated Supabase project and its public URL and publishable key must be configured before member sessions and records can load.</p><Link className="btn btn-primary" href="/">Return to website <ArrowUpRight size={16}/></Link></section></div></main>;
   }
 
   const supabase = await createClient();
@@ -18,7 +19,7 @@ export default async function DashboardPage() {
   const role = profile?.role || 'participant';
 
   return <main className="workspace-page"><div className="workspace-shell">
-    <div className="workspace-top"><Link href="/" className="workspace-brand"><span className="brand-mark">G</span> GADAA BRIDGE</Link><span className="role-chip">{role.replace('_',' ')}</span></div>
+    <div className="workspace-top"><Link href="/" className="workspace-brand"><span className="brand-mark">G</span> GADAA BRIDGE</Link><div className="workspace-top-actions"><span className="role-chip">{role.replace('_',' ')}</span><SitePreferencesControls/></div></div>
     <div className="workspace-welcome"><span className="workspace-kicker">MEMBER WORKSPACE</span><h1>Welcome, {name.split(' ')[0]}.</h1><p>Your Gadaa Bridge workspace brings participation, activities and community learning into one place.</p></div>
     <div className="workspace-cards">
       <Link href="/youth" className="workspace-card"><Users/><span>PARTICIPATION</span><h2>Youth profile</h2><p>Complete your participant details and review your registration status.</p><b>Open profile <ArrowUpRight size={15}/></b></Link>
