@@ -67,7 +67,7 @@ export default function LoginPage() {
     <main className="auth-page">
       <div className="auth-top"><Link href="/" className="auth-back"><ArrowLeft size={15}/> {t('Back to Gadaa Bridge')}</Link><div className="auth-top-right"><span>UNITYWORKS DIGITAL</span><SitePreferencesControls/></div></div>
       <section className="auth-card">
-        <div className="auth-brand"><span className="brand-mark">G</span><span>GADAA<span className="brand-light">BRIDGE</span><small>YOUTH. DIALOGUE. PROGRESS.</small></span></div>
+        <Link href="/" className="auth-brand" aria-label="Gadaa Bridge home"><img className="brand-logo auth-brand-logo" src="/icon.svg" alt="Gadaa Bridge logo"/><span>GADAA<span className="brand-light">BRIDGE</span><small>YOUTH. DIALOGUE. PROGRESS.</small></span></Link>
         <div className="eyebrow dark"><i/>{mode === 'signin' ? t('MEMBER ACCESS') : t('JOIN THE COMMUNITY')}</div>
         <h1>{mode === 'signin' ? t('Welcome back.') : t('Create your account.')}</h1>
         <p className="auth-intro">{mode === 'signin' ? t('Sign in to access your Gadaa Bridge workspace.') : t('Create a participant account to begin your registration.')}</p>
