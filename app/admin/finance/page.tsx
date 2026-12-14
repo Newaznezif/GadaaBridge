@@ -16,15 +16,16 @@ export default async function FinancePage() {
   ]);
   const expenses=expenseResult.data || [];
   const revenues=revenueResult.data || [];
-  const totalExpenses=expenses.reduce((sum,item)=>sum+Number(item.amount),0);
-  const totalReceived=revenues.filter(item=>item.payment_status==='received').reduce((sum,item)=>sum+Number(item.amount),0);
+  const totalsByCurrency=(rows:{amount:number|string;currency:string}[])=>rows.reduce((totals,item)=>{totals[item.currency]=(totals[item.currency]||0)+Number(item.amount);return totals;},{} as Record<string,number>);
+  const expenseTotals=totalsByCurrency(expenses);
+  const revenueTotals=totalsByCurrency(revenues.filter(item=>item.payment_status==='received'));
 
   return <main className="workspace-page"><div className="workspace-shell">
     <Link href="/admin" className="workspace-back">← Operations console</Link>
     <div className="workspace-welcome"><span className="workspace-kicker">FINANCIAL OVERSIGHT</span><h1>Finance records.</h1><p>Restricted financial records for authorized finance and admin roles. Amounts below show the latest 100 records.</p></div>
-    <div className="finance-summary"><div><small>Recorded expenses · latest 100</small><b>{totalExpenses.toLocaleString('en-ET',{maximumFractionDigits:2})} ETB*</b></div><div><small>Received revenue · latest 100</small><b>{totalReceived.toLocaleString('en-ET',{maximumFractionDigits:2})} ETB*</b></div></div>
+    <div className="finance-summary"><div><small>Recorded expenses · latest 100</small>{Object.entries(expenseTotals).length?Object.entries(expenseTotals).map(([currency,amount])=><b key={currency}>{amount.toLocaleString('en-ET',{maximumFractionDigits:2})} {currency}</b>):<b>0</b>}</div><div><small>Received revenue · latest 100</small>{Object.entries(revenueTotals).length?Object.entries(revenueTotals).map(([currency,amount])=><b key={currency}>{amount.toLocaleString('en-ET',{maximumFractionDigits:2})} {currency}</b>):<b>0</b>}</div></div>
     <section className="workspace-panel"><h2>Recent expenses</h2>{expenseResult.error?<p>Expense records could not be loaded.</p>:!expenses.length?<p>No expenses recorded.</p>:<div className="data-table-wrap"><table className="data-table"><thead><tr><th>Category</th><th>Description</th><th>Amount</th><th>Date</th></tr></thead><tbody>{expenses.map(item=><tr key={item.id}><td>{item.category}</td><td>{item.description}</td><td>{Number(item.amount).toLocaleString('en-ET')} {item.currency}</td><td>{item.expense_date}</td></tr>)}</tbody></table></div>}</section>
     <section className="workspace-panel"><h2>Recent revenue</h2>{revenueResult.error?<p>Revenue records could not be loaded.</p>:!revenues.length?<p>No revenue recorded.</p>:<div className="data-table-wrap"><table className="data-table"><thead><tr><th>Description</th><th>Amount</th><th>Status</th><th>Received</th></tr></thead><tbody>{revenues.map(item=><tr key={item.id}><td>{item.description}</td><td>{Number(item.amount).toLocaleString('en-ET')} {item.currency}</td><td>{item.payment_status}</td><td>{item.received_on || '—'}</td></tr>)}</tbody></table></div>}</section>
-    <p className="workspace-foot">*Summary totals are simple sums of the latest records and assume ETB; mixed currencies must be reported separately.</p>
+    <p className="workspace-foot">Summary totals are grouped by currency and include only the latest 100 records in each table.</p>
   </div></main>;
 }
