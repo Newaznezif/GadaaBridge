@@ -30,6 +30,14 @@ export default function LoginPage() {
     setError('');
 
     try {
+      // Temporary frontend preview: bypass authentication until the production backend is connected.
+      if (mode === 'signin') {
+        const next = new URLSearchParams(window.location.search).get('next');
+        const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard';
+        router.push(safeNext);
+        router.refresh();
+        return;
+      }
       const supabase = createClient();
       if (mode === 'signup') {
         if (password.length < 8) throw new Error(t('Use a password with at least 8 characters.'));
@@ -73,8 +81,8 @@ export default function LoginPage() {
         <p className="auth-intro">{mode === 'signin' ? t('Sign in to access your Gadaa Bridge workspace.') : t('Create a participant account to begin your registration.')}</p>
         <form onSubmit={handleSubmit} className="auth-form">
           {mode === 'signup' && <label>{t('Full name')}<input required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder={t('Your full name')}/></label>}
-          <label>{t('Email address')}<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
-          <label>{t('Password')}<input required type="password" minLength={8} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder={t('At least 8 characters')}/></label>
+          <label>{t('Email address')}<input required={mode === 'signup'} type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
+          <label>{t('Password')}<input required={mode === 'signup'} type="password" minLength={8} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder={t('At least 8 characters')}/></label>
           <button className="btn btn-primary auth-submit" disabled={busy}>{busy ? t('Please wait...') : mode === 'signin' ? t('Sign in') : t('Create account')} <ArrowUpRight size={16}/></button>
         </form>
         {error && <p className="form-error" role="alert">{error}</p>}
