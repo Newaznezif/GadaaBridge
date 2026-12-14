@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { SitePreferencesControls } from '@/components/site-preferences-controls';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -62,7 +63,7 @@ export default function LoginPage() {
 
   return (
     <main className="auth-page">
-      <div className="auth-top"><Link href="/" className="auth-back"><ArrowLeft size={15}/> Back to Gadaa Bridge</Link><span>UNITYWORKS DIGITAL</span></div>
+      <div className="auth-top"><Link href="/" className="auth-back"><ArrowLeft size={15}/> Back to Gadaa Bridge</Link><div className="auth-top-right"><span>UNITYWORKS DIGITAL</span><SitePreferencesControls/></div></div>
       <section className="auth-card">
         <div className="auth-brand"><span className="brand-mark">G</span><span>GADAA<span className="brand-light">BRIDGE</span><small>YOUTH. DIALOGUE. PROGRESS.</small></span></div>
         <div className="eyebrow dark"><i/>{mode === 'signin' ? 'MEMBER ACCESS' : 'JOIN THE COMMUNITY'}</div>
