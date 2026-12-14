@@ -79,7 +79,7 @@ export default function LoginPage() {
         </form>
         {error && <p className="form-error" role="alert">{error}</p>}
         {message && <p className="auth-message" role="status">{message}</p>}
-        <div className="demo-access"><div><strong>{t('Want to explore first?')}</strong><span>{t('Preview the staff dashboard with sample data. No account required.')}</span></div><Link href="/demo" className="demo-access-link">{t('View demo dashboard')} <ArrowUpRight size={15}/></Link></div>
+        <div className="demo-access admin-access"><div><strong>{t('Administrator access')}</strong><span>{t('Sign in with an authorized staff account to manage Gadaa Bridge.')}</span></div><Link href="/admin" className="demo-access-link">{t('Open admin workspace')} <ArrowUpRight size={15}/></Link></div>
         <p className="auth-switch">{mode === 'signin' ? t('New to Gadaa Bridge?') : t('Already registered?')} <button type="button" onClick={()=>{setMode(mode === 'signin' ? 'signup' : 'signin');setError('');setMessage('');}}>{mode === 'signin' ? t('Create an account') : t('Sign in')}</button></p>
         <p className="auth-privacy"><ShieldCheck size={14}/> {t('Your account role is assigned by the platform. New accounts cannot grant themselves staff access.')}</p>
       </section>
