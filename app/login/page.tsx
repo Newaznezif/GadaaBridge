@@ -1,14 +1,17 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { FormEvent, useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('error')) setError('The sign-in link could not be verified. Request a new confirmation email and try again.');
+  }, []);
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -45,7 +48,7 @@ export default function LoginPage() {
       } else {
         const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
         if (authError) throw authError;
-        const next = searchParams.get('next');
+        const next = new URLSearchParams(window.location.search).get('next');
         const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard';
         router.push(safeNext);
         router.refresh();
@@ -65,7 +68,6 @@ export default function LoginPage() {
         <div className="eyebrow dark"><i/>{mode === 'signin' ? 'MEMBER ACCESS' : 'JOIN THE COMMUNITY'}</div>
         <h1>{mode === 'signin' ? 'Welcome back.' : 'Create your account.'}</h1>
         <p className="auth-intro">{mode === 'signin' ? 'Sign in to access your Gadaa Bridge workspace.' : 'Create a participant account to begin your registration.'}</p>
-        {searchParams.get('error') && <p className="form-error" role="alert">The sign-in link could not be verified. Request a new confirmation email and try again.</p>}
         <form onSubmit={handleSubmit} className="auth-form">
           {mode === 'signup' && <label>Full name<input required autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder="Your full name"/></label>}
           <label>Email address<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
