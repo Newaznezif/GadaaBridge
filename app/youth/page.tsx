@@ -13,7 +13,7 @@ export default async function YouthPage() {
   if (!claims?.claims) redirect('/login');
   const userId = typeof claims.claims.sub === 'string' ? claims.claims.sub : '';
   const { data: participant } = await supabase.from('youth_participants')
-    .select('registration_status, age_band, institution_name, district, interests, participation_consent, media_consent')
+    .select('registration_status, age_band, institution_name, district, interests, participation_consent, media_consent, guardian_consent')
     .eq('user_id', userId).maybeSingle();
 
   return <main className="workspace-page"><div className="workspace-shell">
@@ -23,7 +23,7 @@ export default async function YouthPage() {
       {participant ? <>
         <div className="registration-state"><CheckCircle2/><div><b>Registration {participant.registration_status}</b><small>Your application status is managed by the Gadaa Bridge team.</small></div></div>
         <div className="profile-facts"><div><small>Age band</small><b>{participant.age_band || 'Not provided'}</b></div><div><small>Institution</small><b>{participant.institution_name || 'Not provided'}</b></div><div><small>District</small><b>{participant.district || 'Not provided'}</b></div><div><small>Interests</small><b>{participant.interests?.join(', ') || 'Not provided'}</b></div></div>
-        <p className="workspace-note">Participation consent: {participant.participation_consent ? 'Provided' : 'Not provided'} · Media consent: {participant.media_consent ? 'Provided' : 'Not provided'}</p>
+        <p className="workspace-note">Participation consent: {participant.participation_consent ? 'Provided' : 'Not provided'} · Media consent: {participant.media_consent ? 'Provided' : 'Not provided'} · Guardian consent: {participant.guardian_consent ? 'Provided' : 'Not required'}</p>
       </> : <>
         <p>Complete your participant registration to express interest in Gadaa Bridge activities. Participation and media permissions are recorded separately.</p>
         <Link href="/youth/register" className="btn btn-primary">Begin registration <ArrowUpRight size={16}/></Link>
