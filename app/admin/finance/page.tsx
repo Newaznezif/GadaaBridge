@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { SitePreferencesControls } from '@/components/site-preferences-controls';
 
 export default async function FinancePage() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) redirect('/admin');
@@ -21,7 +22,7 @@ export default async function FinancePage() {
   const revenueTotals=totalsByCurrency(revenues.filter(item=>item.payment_status==='received'));
 
   return <main className="workspace-page"><div className="workspace-shell">
-    <Link href="/admin" className="workspace-back">← Operations console</Link>
+    <div className="subpage-top"><Link href="/admin" className="workspace-back">← Operations console</Link><SitePreferencesControls/></div>
     <div className="workspace-welcome"><span className="workspace-kicker">FINANCIAL OVERSIGHT</span><h1>Finance records.</h1><p>Restricted financial records for authorized finance and admin roles. Amounts below show the latest 100 records.</p></div>
     <div className="finance-summary"><div><small>Recorded expenses · latest 100</small>{Object.entries(expenseTotals).length?Object.entries(expenseTotals).map(([currency,amount])=><b key={currency}>{amount.toLocaleString('en-ET',{maximumFractionDigits:2})} {currency}</b>):<b>0</b>}</div><div><small>Received revenue · latest 100</small>{Object.entries(revenueTotals).length?Object.entries(revenueTotals).map(([currency,amount])=><b key={currency}>{amount.toLocaleString('en-ET',{maximumFractionDigits:2})} {currency}</b>):<b>0</b>}</div></div>
     <section className="workspace-panel"><h2>Recent expenses</h2>{expenseResult.error?<p>Expense records could not be loaded.</p>:!expenses.length?<p>No expenses recorded.</p>:<div className="data-table-wrap"><table className="data-table"><thead><tr><th>Category</th><th>Description</th><th>Amount</th><th>Date</th></tr></thead><tbody>{expenses.map(item=><tr key={item.id}><td>{item.category}</td><td>{item.description}</td><td>{Number(item.amount).toLocaleString('en-ET')} {item.currency}</td><td>{item.expense_date}</td></tr>)}</tbody></table></div>}</section>
