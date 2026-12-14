@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { ArrowUpRight, CheckCircle2, ClipboardList } from 'lucide-react';
+import { SitePreferencesControls } from '@/components/site-preferences-controls';
 
 export default async function YouthPage() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
@@ -17,7 +18,7 @@ export default async function YouthPage() {
     .eq('user_id', userId).maybeSingle();
 
   return <main className="workspace-page"><div className="workspace-shell">
-    <Link href="/dashboard" className="workspace-back">← Member workspace</Link>
+    <div className="subpage-top"><Link href="/dashboard" className="workspace-back">← Member workspace</Link><SitePreferencesControls/></div>
     <section className="workspace-panel">
       <span className="workspace-kicker">YOUTH PARTICIPATION</span><h1>Your participant profile</h1>
       {participant ? <>
