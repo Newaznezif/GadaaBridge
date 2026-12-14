@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { SitePreferencesControls } from '@/components/site-preferences-controls';
 import { ParticipantStatusControl } from './status-control';
 
 export default async function AdminParticipantsPage() {
@@ -19,7 +20,7 @@ export default async function AdminParticipantsPage() {
   const names=new Map((profiles || []).map(p=>[p.id,p.full_name]));
 
   return <main className="workspace-page"><div className="workspace-shell">
-    <Link href="/admin" className="workspace-back">← Operations console</Link>
+    <div className="subpage-top"><Link href="/admin" className="workspace-back">← Operations console</Link><SitePreferencesControls/></div>
     <div className="workspace-welcome"><span className="workspace-kicker">YOUTH ENGAGEMENT</span><h1>Participant records.</h1><p>Registration information and consent indicators. Access is limited to authorized programme staff.</p></div>
     {error?<section className="workspace-panel"><h2>Could not load participant records.</h2><p>Check the database schema and staff permissions.</p></section>:!participants?.length?<section className="workspace-panel"><h2>No registrations yet.</h2><p>Participant applications will appear here after registration.</p></section>:<div className="data-table-wrap"><table className="data-table"><thead><tr><th>Participant</th><th>Age group</th><th>Location</th><th>Status</th><th>Consent</th><th>Review</th></tr></thead><tbody>{participants.map(p=><tr key={p.id}><td><b>{names.get(p.user_id) || 'Member'}</b><small>{p.institution_name || 'No institution listed'}</small></td><td>{p.age_band || '—'}</td><td>{p.district || '—'}</td><td><span className="role-chip">{p.registration_status}</span></td><td><small>Participation: {p.participation_consent?'Yes':'No'}</small><small>Media: {p.media_consent?'Yes':'No'}</small></td><td><ParticipantStatusControl id={p.id} currentStatus={p.registration_status}/></td></tr>)}</tbody></table></div>}
   </div></main>;
